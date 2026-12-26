@@ -1,4 +1,4 @@
-name: Deploy thiep Tet
+name: Deploy static content to Pages
 
 on:
   push:
@@ -23,12 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
-      - name: Prepare site
-        run: |
-          mkdir _site
-          cp index.html thiep-chuc-tet.png _site/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v5
